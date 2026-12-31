@@ -1,0 +1,182 @@
+<mujoco model="B601-DM">
+  <!-- Hardware design copyright 2026 Seeed Studio Co., Ltd. SPDX-License-Identifier: CERN-OHL-W-2.0
+       Modilify, 2026-12-31. Adapted the reBot B601 DM v1.1 model for CAP Harness.
+       Converted URDF to MJCF, simplified and split meshes by material, and added
+       collision shapes, a flange frame, coupled fingers and position actuators.
+       See SOURCE_LICENSE.txt and README.md for the license and source locations. -->
+  <compiler angle="radian" meshdir="arm/"/>
+
+  <asset>
+    <material name="metal" rgba=".79 .82 .80 1" metallic=".65" roughness=".34"/>
+    <material name="black" rgba=".12 .14 .15 1" metallic=".22" roughness=".54"/>
+    <material name="lime" rgba=".73 .84 .12 1" metallic=".08" roughness=".40"/>
+    <mesh name="base_link_black" file="base_link_black.stl"/>
+    <mesh name="base_link_metal" file="base_link_metal.stl"/>
+    <mesh name="gripper_left_black" file="gripper_left_black.stl"/>
+    <mesh name="gripper_left_lime" file="gripper_left_lime.stl"/>
+    <mesh name="gripper_left_metal" file="gripper_left_metal.stl"/>
+    <mesh name="gripper_link_black" file="gripper_link_black.stl"/>
+    <mesh name="gripper_link_lime" file="gripper_link_lime.stl"/>
+    <mesh name="gripper_link_metal" file="gripper_link_metal.stl"/>
+    <mesh name="gripper_right_black" file="gripper_right_black.stl"/>
+    <mesh name="gripper_right_lime" file="gripper_right_lime.stl"/>
+    <mesh name="gripper_right_metal" file="gripper_right_metal.stl"/>
+    <mesh name="link1_black" file="link1_black.stl"/>
+    <mesh name="link1_metal" file="link1_metal.stl"/>
+    <mesh name="link2_black" file="link2_black.stl"/>
+    <mesh name="link2_lime" file="link2_lime.stl"/>
+    <mesh name="link2_metal" file="link2_metal.stl"/>
+    <mesh name="link3_black" file="link3_black.stl"/>
+    <mesh name="link3_lime" file="link3_lime.stl"/>
+    <mesh name="link3_metal" file="link3_metal.stl"/>
+    <mesh name="link4_black" file="link4_black.stl"/>
+    <mesh name="link4_lime" file="link4_lime.stl"/>
+    <mesh name="link4_metal" file="link4_metal.stl"/>
+    <mesh name="link5_black" file="link5_black.stl"/>
+    <mesh name="link5_metal" file="link5_metal.stl"/>
+    <mesh name="link6_black" file="link6_black.stl"/>
+    <mesh name="link6_metal" file="link6_metal.stl"/>
+  </asset>
+
+  <default>
+    <default class="visual">
+      <geom type="mesh" group="1" contype="0" conaffinity="0" mass="0"/>
+    </default>
+    <default class="contact">
+      <geom group="3" mass="0" friction=".7 .005 .0001"/>
+    </default>
+    <default class="pad">
+      <geom type="box" group="3" mass="0" friction="1.2 .005 .0001" condim="4" solref=".005 1" solimp=".98 .995 .0005"/>
+    </default>
+    <default class="arm_joint">
+      <joint type="hinge" damping=".8" armature=".02"/>
+    </default>
+    <default class="finger_joint">
+      <joint type="slide" axis="1 0 0" damping="1" range="0 .0715"/>
+    </default>
+  </default>
+
+  <worldbody>
+    <!-- Gravity compensation models powered position hold. Collision primitives are independent of the CAD surfaces. -->
+    <body name="base_link">
+      <inertial pos="-2.705231356e-06 -7.701343195e-06 0.02898083509" mass="0.798744808"
+                fullinertia="0.001679229277 0.001004130429 0.002439920615 1.887751642e-09 -1.971363696e-08 2.182344431e-07"/>
+      <geom class="visual" name="base_link_black" mesh="base_link_black" material="black"/>
+      <geom class="visual" name="base_link_metal" mesh="base_link_metal" material="metal"/>
+      <geom class="contact" type="box" pos="0 0 .007" size=".07 .10 .007"/>
+      <geom class="contact" type="box" pos="0 0 .045" size=".045 .045 .031"/>
+      <geom class="contact" type="cylinder" pos="0 0 .079" size=".046 .0035"/>
+      <body name="link1" pos="-8.416e-05 0 0.08465" gravcomp="1">
+        <inertial pos="1.205849082e-05 -0.0005224627002 0.01977217929" mass="0.08407364986"
+                  fullinertia="8.539306806e-05 5.088859686e-05 8.038677313e-05 5.360830906e-11 8.187889227e-06 1.615320656e-10"/>
+        <joint class="arm_joint" name="joint1" axis="0 0 1" range="-2.8 2.8"/>
+        <geom class="visual" name="link1_black" mesh="link1_black" material="black"/>
+        <geom class="visual" name="link1_metal" mesh="link1_metal" material="metal"/>
+        <geom class="contact" type="cylinder" pos="0 0 .013" size=".037 .013"/>
+        <geom class="contact" type="capsule" fromto=".020 -.018 .055 .020 .018 .055" size=".022"/>
+        <body name="link2" pos="0.020084 0.031625 0.05555" euler="-1.5708 0 0" gravcomp="1">
+          <inertial pos="-0.1322446337 -0.003050315953 -0.03092994002" mass="0.7103943851"
+                    fullinertia="0.0002500265546 0.001863219816 0.001860077104 1.607162798e-06 2.513514888e-09 4.365421603e-07"/>
+          <joint class="arm_joint" name="joint2" axis="0 0 -1" range="-3.14 0"/>
+          <geom class="visual" name="link2_black" mesh="link2_black" material="black"/>
+          <geom class="visual" name="link2_lime" mesh="link2_lime" material="lime"/>
+          <geom class="visual" name="link2_metal" mesh="link2_metal" material="metal"/>
+          <geom class="contact" type="capsule" fromto="-.264 0 -.031625 0 0 -.031625" size=".026"/>
+          <body name="link3" pos="-0.264 0 0" gravcomp="1">
+            <inertial pos="0.1215075132 -0.05375681108 -0.0310861781" mass="0.5249416415"
+                      fullinertia="0.0001601570992 0.001249055899 0.001255681175 -1.616040347e-05 -3.33082724e-06 2.969409391e-07"/>
+            <joint class="arm_joint" name="joint3" axis="0 0 1" range="-3.14 0"/>
+            <geom class="visual" name="link3_black" mesh="link3_black" material="black"/>
+            <geom class="visual" name="link3_lime" mesh="link3_lime" material="lime"/>
+            <geom class="visual" name="link3_metal" mesh="link3_metal" material="metal"/>
+            <geom class="contact" type="capsule" fromto="0 0 -.031625 .022 -.054 -.031625" size=".022"/>
+            <geom class="contact" type="capsule" fromto=".022 -.054 -.031625 .2426 -.054 -.031625" size=".024"/>
+            <body name="link4" pos="0.2426 -0.054 -0.001625" gravcomp="1">
+              <inertial pos="0.06123818463 -0.05152295126 -0.0303340353" mass="0.191139211"
+                        fullinertia="7.181842894e-05 0.0001129000676 0.0001011415049 -1.12301945e-05 -5.196414355e-08 2.217826777e-07"/>
+              <joint class="arm_joint" name="joint4" axis="0 0 1" range="-1.87 1.57"/>
+              <geom class="visual" name="link4_black" mesh="link4_black" material="black"/>
+              <geom class="visual" name="link4_lime" mesh="link4_lime" material="lime"/>
+              <geom class="visual" name="link4_metal" mesh="link4_metal" material="metal"/>
+              <geom class="contact" type="capsule" fromto="0 0 -.03 .0783 -.054 -.03" size=".024"/>
+              <geom class="contact" type="cylinder" pos=".0783 -.062 -.03" size=".0285 .024" euler="1.5708 0 0"/>
+              <body name="link5" pos="0.078308 -0.0375 -0.03" euler="-1.5708 0 0" gravcomp="1">
+                <inertial pos="-0.005049330729 1.746030113e-06 0.03878663034" mass="0.1500041021"
+                          fullinertia="6.791965665e-05 5.171869915e-05 5.436569045e-05 -7.202370131e-10 -2.825542913e-06 9.879477634e-09"/>
+                <joint class="arm_joint" name="joint5" axis="0 0 1" range="-1.57 1.57"/>
+                <geom class="visual" name="link5_black" mesh="link5_black" material="black"/>
+                <geom class="visual" name="link5_metal" mesh="link5_metal" material="metal"/>
+                <geom class="contact" type="cylinder" pos="-.004 0 .04" size=".030 .027" euler="0 1.5708 0"/>
+                <body name="link6" pos="0.023692 0 0.04" euler="0 1.5708 0" gravcomp="1">
+                  <inertial pos="-1.760344301e-05 7.614497496e-09 0.004317225609" mass="0.01872716646"
+                            fullinertia="4.42801172e-06 4.377127467e-06 8.552496881e-06 1.269279073e-13 -1.520496841e-10 -2.59076552e-13"/>
+                  <joint class="arm_joint" name="joint6" axis="0 0 1" range="-3.14 3.14"/>
+                  <geom class="visual" name="link6_black" mesh="link6_black" material="black"/>
+                  <geom class="visual" name="link6_metal" mesh="link6_metal" material="metal"/>
+                  <geom class="contact" type="cylinder" pos="0 0 .0045" size=".028 .0045"/>
+                  <body name="flange" pos="0 0 .009"/>
+                  <body name="gripper_link" pos="0 0 0.15971" euler="0 -1.5708 0" gravcomp="1">
+                    <!-- The URDF gripper origin is the TCP at the closed tips. Local +X points out of the tool. -->
+                    <inertial pos="-0.1140045613 7.308093286e-05 -8.098254686e-08" mass="0.1818001591"
+                              fullinertia="0.0002323858283 5.850858674e-05 0.0002052135359 -2.775840259e-07 -6.048743495e-10 -1.154933624e-08"/>
+                    <geom class="visual" name="gripper_link_black" mesh="gripper_link_black" material="black"/>
+                    <geom class="visual" name="gripper_link_lime" mesh="gripper_link_lime" material="lime"/>
+                    <geom class="visual" name="gripper_link_metal" mesh="gripper_link_metal" material="metal"/>
+                    <geom class="contact" type="cylinder" pos="-.127 0 0" size=".03 .023" euler="0 1.5708 0"/>
+                    <geom class="contact" type="box" pos="-.088 0 0" size=".015 .092 .034"/>
+                    <body name="tool0"/>
+                    <body name="gripper_left" pos="-0.042091 2.7531e-05 -1.3031e-05" euler="0 0 -1.5708" gravcomp="1">
+                      <inertial pos="0.009371546059 -0.0183514409 -0.002130508132" mass="0.04232789524"
+                                fullinertia="9.688190074e-06 9.719565345e-06 1.136384622e-05 -1.145477859e-06 1.824104324e-08 1.207376182e-07"/>
+                      <joint class="finger_joint" name="gripper_joint1"/>
+                      <geom class="visual" name="gripper_left_black" mesh="gripper_left_black" material="black"/>
+                      <geom class="visual" name="gripper_left_lime" mesh="gripper_left_lime" material="lime"/>
+                      <geom class="visual" name="gripper_left_metal" mesh="gripper_left_metal" material="metal"/>
+                      <geom class="pad" name="left_pad" pos=".00603 0.011 0" size=".006 .028 .009"/>
+                      <geom class="contact" type="box" pos=".0157 -0.02 0" size=".0155 .003 .0195"/>
+                      <geom class="contact" type="box" pos=".0183 -0.0317 0" size=".013 .0088 .019"/>
+                      <geom class="contact" type="box" pos="-.0136 -0.0435 -0.0132" size=".0449 .0029 .006"/>
+                    </body>
+                    <body name="gripper_right" pos="-0.042091 -2.7531e-05 1.3031e-05" euler="0 0 1.5708" gravcomp="1">
+                      <inertial pos="0.009371545999 0.01835144101 0.00213050823" mass="0.04232789496"
+                                fullinertia="9.688190024e-06 9.719565275e-06 1.136384619e-05 1.145477864e-06 -1.824101183e-08 1.207376136e-07"/>
+                      <joint class="finger_joint" name="gripper_joint2"/>
+                      <geom class="visual" name="gripper_right_black" mesh="gripper_right_black" material="black"/>
+                      <geom class="visual" name="gripper_right_lime" mesh="gripper_right_lime" material="lime"/>
+                      <geom class="visual" name="gripper_right_metal" mesh="gripper_right_metal" material="metal"/>
+                      <geom class="pad" name="right_pad" pos=".00603 -0.011 0" size=".006 .028 .009"/>
+                      <geom class="contact" type="box" pos=".0157 0.02 0" size=".0155 .003 .0195"/>
+                      <geom class="contact" type="box" pos=".0183 0.0317 0" size=".013 .0088 .019"/>
+                      <geom class="contact" type="box" pos="-.0136 0.0435 0.0132" size=".0449 .0029 .006"/>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <!-- One control in metres of travel per jaw. Equal slides along opposed axes keep the aperture centred. -->
+  <tendon>
+    <fixed name="jaw_travel">
+      <joint joint="gripper_joint1" coef=".5"/>
+      <joint joint="gripper_joint2" coef=".5"/>
+    </fixed>
+  </tendon>
+  <equality>
+    <joint name="jaw_coupling" joint1="gripper_joint2" joint2="gripper_joint1" polycoef="0 1 0 0 0" solref=".005 1" solimp=".99 .999 .0005"/>
+  </equality>
+
+  <actuator>
+    <position name="joint1" joint="joint1" kp="300" kv="15" ctrlrange="-2.8 2.8" forcerange="-27 27"/>
+    <position name="joint2" joint="joint2" kp="300" kv="15" ctrlrange="-3.14 0" forcerange="-27 27"/>
+    <position name="joint3" joint="joint3" kp="250" kv="12" ctrlrange="-3.14 0" forcerange="-27 27"/>
+    <position name="joint4" joint="joint4" kp="200" kv="10" ctrlrange="-1.87 1.57" forcerange="-7 7"/>
+    <position name="joint5" joint="joint5" kp="200" kv="10" ctrlrange="-1.57 1.57" forcerange="-7 7"/>
+    <position name="joint6" joint="joint6" kp="200" kv="10" ctrlrange="-3.14 3.14" forcerange="-7 7"/>
+    <position name="gripper" tendon="jaw_travel" kp="1800" kv="20" ctrlrange="0 .0715" forcerange="-100 100"/>
+  </actuator>
+</mujoco>

@@ -1,0 +1,14 @@
+/backups/
+/output/
+.env
+.env.*
+.cap/
+.cap-harness/
+.pixi/
+.venv/
+__pycache__/
+*.py[cod]
+node_modules/
+*.so.new
+*.tgz
+*.zip

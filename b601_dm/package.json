@@ -1,0 +1,57 @@
+{
+  "name": "@cap-harness/b601-dm",
+  "version": "1.0.0",
+  "license": "AGPL-3.0-only",
+  "author": "Modilify",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/modilify/CAP-harness-plugins.git",
+    "directory": "b601_dm"
+  },
+  "keywords": ["cap-harness-plugin", "b601-dm", "rebot"],
+  "description": "reBot B601-DM arm and parallel gripper for CAP Harness. Plan motion, simulate trajectories and inspect read-only telemetry.",
+  "bin": "check.mjs",
+  "files": ["*.py", "arm.xml", "arm", "check.mjs", "locales.json", "README.md", "LICENSE", "SOURCE_LICENSE.txt"],
+  "cap": {
+    "id": "b601_dm",
+    "i18n": true,
+    "title": "B601-DM",
+    "detail": "reBot 六轴机械臂 · 平行夹爪 · MuJoCo 仿真与只读反馈",
+    "models": [
+      {
+        "id": "b601_dm", "model": "arm", "title": "B601-DM · 71.5 mm",
+        "detail": "单指行程 71.5 mm · J6 偏移 23.692 mm",
+        "config": { "profile": { "type": "string", "label": "机构规格", "default": "arm", "options": ["arm"] } }
+      }
+    ],
+    "config": {
+      "home_rad": { "type": "json", "default": [0, -0.496069, -0.423466, -0.072602, 0, 0], "label": "准备姿态 (rad)" },
+      "joint_speed_rad_s": { "type": "number", "default": 1.0, "label": "规划关节速度上限 (rad/s)" },
+      "joint_accel_rad_s2": { "type": "number", "default": 2.0, "label": "规划关节加速度上限 (rad/s²)" },
+      "opening_speed_s": { "type": "number", "default": 0.35, "label": "每秒最大开度变化量" },
+      "telemetry_port": { "type": "number", "default": 0, "label": "本机 dm_debug 端口", "description": "0 关闭网络读取。仅在调用 telemetry() 时读取本机反馈。" },
+      "joint_mapping": { "type": "json", "default": {}, "label": "LeRobot 实测映射 (°)", "description": "按轴填写 zf-robot 的 joint_mapping。留空禁用此换算。" },
+      "calibration": { "type": "json", "default": {}, "label": "达妙七轴标定 (rad)", "description": "本机实测的 ASPIRE B601 标定数据，仅供离线换算。留空禁用。" }
+    },
+    "methods": {
+      "info": { "access": "shared", "signature": "()", "description": "读取关节顺序、限位、工作初姿、夹爪行程和规划参数" },
+      "fk": { "access": "shared", "signature": "(joints, frame='tool0', opening=0.0)", "description": "给定六轴角度 (rad)，计算指定坐标系在基座下的位置 (m) 和四元数 xyzw" },
+      "ik": { "access": "shared", "signature": "(xyz_m, quat_xyzw=None, seed=None)", "description": "求解工具位置或完整位姿，返回收敛标志、关节角 (rad) 和残差" },
+      "diagnostics": { "access": "shared", "signature": "(joints, opening=0.0)", "description": "计算工具雅可比、奇异值、重力矩 (N·m) 与自身接触" },
+      "targets": { "access": "shared", "signature": "(joints, opening=0.0, instance='')", "description": "生成 sim.step 的执行器目标和 sim.set_state 的关节位置，开度 0–1" },
+      "plan": { "access": "shared", "signature": "(start, goal, opening_start=0.0, opening_goal=0.0, dt_s=0.02, instance='')", "description": "生成限速、限加速度的五次关节轨迹和夹爪同步控制序列" },
+      "observe": { "access": "shared", "signature": "(positions, instance='')", "description": "从场景关节位置读取六轴角度 (rad)、夹爪开度和工具位姿" },
+      "from_aspire": { "direction": "input", "access": "shared", "signature": "(observation, instance='')", "description": "导入 ASPIRE 观测或成功的读取记录，生成仿真控制量和关节位置" },
+      "to_aspire": { "access": "shared", "signature": "(joints, opening)", "description": "导出 ASPIRE 六轴角 (rad) 和夹爪开度 (0–1) 七个通道" },
+      "from_damiao": { "access": "shared", "signature": "(positions_rad)", "description": "将七个达妙电机角 (rad) 换算成六轴角 (rad) 和夹爪开度" },
+      "to_damiao": { "access": "shared", "signature": "(joints, opening)", "description": "按本机标定计算七个达妙电机角 (rad)，无写入" },
+      "telemetry": { "access": "shared", "signature": "(snapshot=None)", "description": "解析 dm_debug 快照或读取已配置的本机桥接服务，返回六轴电机反馈" },
+      "to_motors": { "access": "shared", "signature": "(joints)", "description": "用实测标定将六轴角 (rad) 换算为电机角 (°)，无写入" },
+      "from_motors": { "access": "shared", "signature": "(observation)", "description": "用实测标定将 LeRobot 电机反馈 (°) 换算为六轴角 (rad)" }
+    },
+    "release": {
+      "assets": ["README.md", "LICENSE", "SOURCE_LICENSE.txt", "locales.json", "arm.xml", "arm/*.stl"],
+      "check": ["check.mjs", "check"]
+    }
+  }
+}

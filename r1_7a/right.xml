@@ -1,0 +1,99 @@
+<mujoco model="R1-7A right">
+  <!-- Generated from the R1-7A SDK by r1_7a/tools/models.py. -->
+  <compiler angle="radian" />
+  <default>
+    <default class="visual">
+      <geom type="mesh" contype="0" conaffinity="0" group="2" mass="0" />
+    </default>
+    <default class="collision">
+      <geom type="mesh" group="3" />
+    </default>
+  </default>
+  <asset>
+    <material name="anodized_body" rgba="0.82 0.84 0.88 1" metallic="0.35" roughness="0.32" />
+    <material name="joint_dark" rgba="0.22 0.24 0.29 1" metallic="0.45" roughness="0.35" />
+    <material name="wrist_alloy" rgba="0.76 0.79 0.85 1" metallic="0.55" roughness="0.28" />
+    <mesh name="base_link_vis" file="right/visual/base_link.stl" />
+    <mesh name="base_link_col" file="right/collision/base_link_col.stl" />
+    <mesh name="Link1_vis" file="right/visual/Link1.stl" />
+    <mesh name="Link1_col" file="right/collision/Link1_col.stl" />
+    <mesh name="Link2_vis" file="right/visual/Link2.stl" />
+    <mesh name="Link2_col" file="right/collision/Link2_col.stl" />
+    <mesh name="Link3_vis" file="right/visual/Link3.stl" />
+    <mesh name="Link3_col" file="right/collision/Link3_col.stl" />
+    <mesh name="Link4_vis" file="right/visual/Link4.stl" />
+    <mesh name="Link4_col" file="right/collision/Link4_col.stl" />
+    <mesh name="Link5_vis" file="right/visual/Link5.stl" />
+    <mesh name="Link5_col" file="right/collision/Link5_col.stl" />
+    <mesh name="Link6_vis" file="right/visual/Link6.stl" />
+    <mesh name="Link6_col" file="right/collision/Link6_col.stl" />
+    <mesh name="Link7_vis" file="right/visual/Link7.stl" />
+    <mesh name="Link7_col" file="right/collision/Link7_col.stl" />
+  </asset>
+  <worldbody>
+    <!-- joint user = URDF speed limit (rad/s). Damping is for simulation. -->
+    <body name="base_link">
+      <inertial pos="-0.00010643 0.0010041 0.023203" mass="1.7759" fullinertia="0.0014112 0.001783 0.0025584 1.7968E-06 1.2255E-06 -8.2296E-06" />
+      <geom class="visual" mesh="base_link_vis" material="joint_dark" />
+      <geom class="collision" mesh="base_link_col" />
+      <body name="Link1" pos="0 0 0.069">
+        <joint name="J1" type="hinge" axis="0 0 -1" range="-2.723 2.723" user="18.7" damping="2" />
+        <inertial pos="2.156E-08 -9.6233E-09 0.045314" mass="0.89452" fullinertia="0.00082526 0.0006531 0.00059909 1.1484E-09 -7.1331E-10 5.9698E-10" />
+        <geom class="visual" mesh="Link1_vis" material="joint_dark" />
+        <geom class="collision" mesh="Link1_col" />
+        <body name="Link2" pos="0 0 0.0469">
+          <joint name="J2" type="hinge" axis="1 0 0" range="0 3.1416" user="18.7" damping="2" />
+          <inertial pos="0.0017013 0.063321 -0.0042531" mass="0.74773" fullinertia="0.001137 0.000672 0.001314 9.3E-05 -6E-06 3.2E-05" />
+          <geom class="visual" mesh="Link2_vis" material="anodized_body" />
+          <geom class="collision" mesh="Link2_col" />
+          <body name="Link3" pos="0 0.1085 -0.0047926">
+            <joint name="J3" type="hinge" axis="0 1 0" range="-0.349 3.491" user="33.4" damping="2" />
+            <inertial pos="-0.0062069 0.075751 0.012556" mass="0.71845" fullinertia="0.000746 0.000558 0.000728 2.9E-05 1.3E-05 -0.000086" />
+            <geom class="visual" mesh="Link3_vis" material="anodized_body" />
+            <geom class="collision" mesh="Link3_col" />
+            <body name="Link4" pos="0.025 0.082408 0.016191">
+              <joint name="J4" type="hinge" axis="-1 0 0" range="0 3.1415" user="33.4" damping="2" />
+              <inertial pos="-0.020915 -0.070455 0.060056" mass="0.85572" fullinertia="0.001009 0.000707 0.00093 -8.4E-05 6.3E-05 0.000139" />
+              <geom class="visual" mesh="Link4_vis" material="anodized_body" />
+              <geom class="collision" mesh="Link4_col" />
+              <body name="Link5" pos="-0.022314 -0.10786 0.062877" quat="0.999961924340503 -0.00872638924397133 0 0">
+                <joint name="J5" type="hinge" axis="0 1 0" range="-2.269 2.269" user="33.4" damping="2" />
+                <inertial pos="0.00042498 -0.043121 0.00020709" mass="0.59294" fullinertia="0.000506 0.000349 0.000501 2E-06 -1E-06 -1E-06" />
+                <geom class="visual" mesh="Link5_vis" material="anodized_body" />
+                <geom class="collision" mesh="Link5_col" />
+                <body name="Link6" pos="-1.1462E-05 -0.1072 0.00069991" quat="0.999966482609113 0 -0.00818740852524964 0">
+                  <joint name="J6" type="hinge" axis="-1 0 0" range="-0.785 0.785" user="37.7" damping="2" />
+                  <inertial pos="-1.3033E-07 -0.0098039 8.3267E-17" mass="0.391" fullinertia="0.00014242 0.00014737 0.00015188 0 0 0" />
+                  <geom class="visual" mesh="Link6_vis" material="joint_dark" />
+                  <geom class="collision" mesh="Link6_col" />
+                  <body name="Link7" pos="0 -0.01 0" quat="1.34924357312513e-11 3.67320510332179e-06 0.999999999986507 3.67320510332179e-06">
+                    <joint name="J7" type="hinge" axis="0 0 -1" range="-1.571 1.571" user="37.7" damping="2" />
+                    <inertial pos="-3.7143E-07 -0.018577 0.00595" mass="0.1048" fullinertia="0.000105 7.3E-05 6.7E-05 0 0 0" />
+                    <geom class="visual" mesh="Link7_vis" material="wrist_alloy" />
+                    <geom class="collision" mesh="Link7_col" />
+                    <body name="mount" />
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <contact>
+    <!-- Exclude convex hull overlaps at URDF zero. -->
+    <exclude body1="base_link" body2="Link1" />
+    <exclude body1="Link2" body2="Link4" />
+    <exclude body1="Link5" body2="Link7" />
+  </contact>
+  <actuator>
+    <position name="target_J1" joint="J1" kp="60" kv="0.5" ctrlrange="-2.723 2.723" forcerange="-60 60" />
+    <position name="target_J2" joint="J2" kp="60" kv="0.5" ctrlrange="0 3.1416" forcerange="-60 60" />
+    <position name="target_J3" joint="J3" kp="60" kv="0.5" ctrlrange="-0.349 3.491" forcerange="-33 33" />
+    <position name="target_J4" joint="J4" kp="60" kv="0.5" ctrlrange="0 3.1415" forcerange="-33 33" />
+    <position name="target_J5" joint="J5" kp="60" kv="0.5" ctrlrange="-2.269 2.269" forcerange="-33 33" />
+    <position name="target_J6" joint="J6" kp="60" kv="0.5" ctrlrange="-0.785 0.785" forcerange="-10 10" />
+    <position name="target_J7" joint="J7" kp="60" kv="0.5" ctrlrange="-1.571 1.571" forcerange="-10 10" />
+  </actuator>
+</mujoco>

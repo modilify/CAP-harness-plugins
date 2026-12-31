@@ -1,0 +1,162 @@
+{
+  "name": "@cap-harness/r1-7a",
+  "version": "1.1.0",
+  "license": "AGPL-3.0-only",
+  "author": "Modilify",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/modilify/CAP-harness-plugins.git",
+    "directory": "r1_7a"
+  },
+  "keywords": ["cap-harness-plugin", "unitree", "r1-7a"],
+  "description": "Unitree R1-7A arm models and Python driver for CAP Harness",
+  "bin": "check.mjs",
+  "cap": {
+    "id": "r1_7a",
+    "i18n": true,
+    "release": {
+      "assets": [
+        "LICENSE", "LICENSE.Unitree", "README.md", "locales.json", "left.xml", "right.xml",
+        "config/joint_calib_left.txt", "config/joint_calib_right.txt",
+        "right/visual/base_link.stl", "right/collision/base_link_col.stl",
+        "right/visual/Link1.stl", "right/collision/Link1_col.stl",
+        "right/visual/Link2.stl", "right/collision/Link2_col.stl",
+        "right/visual/Link3.stl", "right/collision/Link3_col.stl",
+        "right/visual/Link4.stl", "right/collision/Link4_col.stl",
+        "right/visual/Link5.stl", "right/collision/Link5_col.stl",
+        "right/visual/Link6.stl", "right/collision/Link6_col.stl",
+        "right/visual/Link7.stl", "right/collision/Link7_col.stl",
+        "left/visual/base_link.stl", "left/collision/base_link_col.stl",
+        "left/visual/Link1.stl", "left/collision/Link1_col.stl",
+        "left/visual/Link2.stl", "left/collision/Link2_col.stl",
+        "left/visual/Link3.stl", "left/collision/Link3_col.stl",
+        "left/visual/Link4.stl", "left/collision/Link4_col.stl",
+        "left/visual/Link5.stl", "left/collision/Link5_col.stl",
+        "left/visual/Link6.stl", "left/collision/Link6_col.stl",
+        "left/visual/Link7.stl", "left/collision/Link7_col.stl",
+        "native/aarch64/libmotor_controller.so.0", "native/aarch64/libr1_7a.so",
+        "native/x86_64/libmotor_controller.so.0", "native/x86_64/libr1_7a.so"
+      ],
+      "check": ["check.mjs", "check"]
+    },
+    "title": "宇树 R1-7A",
+    "detail": "七轴双臂系列 · J1–J7 · 支持 Windows、Linux、macOS 串口与离线 mock",
+    "models": [
+      {
+        "id": "r1_7a",
+        "title": "宇树 R1-7A · 右臂",
+        "detail": "七轴机械臂（右臂）· J1–J7 · 默认离线",
+        "model": "right",
+        "config": { "hand": { "type": "string", "default": "right", "options": ["right"], "label": "臂侧" } }
+      },
+      {
+        "id": "r1_7a_left",
+        "title": "宇树 R1-7A · 左臂",
+        "detail": "七轴机械臂（左臂）· J1–J7 · 默认离线",
+        "model": "left",
+        "config": { "hand": { "type": "string", "default": "left", "options": ["left"], "label": "臂侧" } }
+      }
+    ],
+    "config": {
+      "backend": {
+        "type": "string", "default": "mock", "options": ["mock", "serial"],
+        "label": "设备后端", "description": "mock 在内存演练，serial 通过 Windows COMx (FT232H D2XX)、Linux SDK 或 macOS pyserial 操作真机。与 MuJoCo 独立。"
+      },
+      "port": {
+        "type": "string", "default": "",
+        "label": "总线串口", "description": "Windows 填写 COMx，Linux 与 macOS 填写 /dev/ 下的设备路径。离线时作为虚拟总线名称。"
+      },
+      "baud": {"type": "number", "default": 6000000, "label": "波特率"},
+      "allow_motion": {
+        "type": "boolean", "default": false, "label": "允许真机 FOC",
+        "description": "请先支撑机械臂、核实臂侧、串口、ID、标定和急停。关闭时仍允许停机、清错、复位及停机采样。"
+      },
+      "motor_ids": {
+        "type": "json", "default": [0, 1, 2, 3, 4, 5, 6], "label": "J1–J7 电机 ID",
+        "description": "七个互异的 0–14 整数。SDK 按 ID 选择减速比，修改前需核对硬件。"
+      },
+      "calibration": {
+        "type": "json", "default": [], "label": "标定表",
+        "description": "空数组使用对应臂的 SDK 标定。可填七行 [方向 ±1, 比例, 偏移 rad] 或 SDK 标定文件的文本字符串。"
+      },
+      "rate_hz": {"type": "number", "default": 100, "label": "控制频率 (50–100 Hz)"},
+      "kp": {"type": "number", "default": 60, "label": "位置增益 (0–60 N·m/rad，须大于 0)"},
+      "kd": {"type": "number", "default": 0.5, "label": "速度增益 (0–1 N·m·s/rad)"},
+      "speed": {"type": "number", "default": 0.3, "label": "J1–J4 指令速度上限 (0.01–4 rad/s)"},
+      "wrist_speed": {"type": "number", "default": 0.5, "label": "J5–J7 指令速度上限 (0.01–6 rad/s)"},
+      "lead": {"type": "number", "default": 0.1, "label": "点动最大超前量 (0.01–0.1 rad)"},
+      "max_error": {"type": "number", "default": 0.2, "label": "最大跟踪误差 (0.01–0.6 rad)"}
+    },
+    "onRelease": {"stop": "stop", "feedback": "state"},
+    "methods": {
+      "info": {
+        "access": "shared", "signature": "()",
+        "description": "离线读取臂侧、关节顺序、标定、ID、URDF 限位 (rad)、速度 (rad/s) 和力矩 (N·m)。"
+      },
+      "state": {
+        "access": "shared", "signature": "()",
+        "description": "读取本实例最近反馈，含 URDF q、dq、tau_est、模式、超时、错误、温度和时效。无串口写入，未采样为 null。"
+      },
+      "motor_state": {
+        "access": "shared", "signature": "()",
+        "description": "同 state，使用标定前电机坐标 (rad、rad/s、N·m)。不主动探测。"
+      },
+      "demo_plan": {
+        "access": "shared", "signature": "(start, margin=0.05)",
+        "description": "离线生成 SDK 余弦演示的 22 段路点，起点为七轴角度，腕部限位余量单位 rad。可交给 trajectory。"
+      },
+      "stop": {
+        "direction": "input", "access": "exclusive", "signature": "()",
+        "description": "打开总线并发七轴 Stop，返回新反馈与 confirmed。会卸力，须支撑机械臂。无法确认时锁定控制。"
+      },
+      "hold": {
+        "direction": "input", "access": "exclusive", "signature": "(duration_s)",
+        "description": "先 Stop 采样，FOC 保持实测姿态 0–60 秒后停机。返回停止前的反馈，故障中止。"
+      },
+      "zero_torque": {
+        "direction": "input", "access": "exclusive", "signature": "(duration_s)",
+        "description": "Stop 采样后以零增益、零前馈 FOC 卸力，最长 60 秒。返回最后的 FOC 反馈并停机。"
+      },
+      "home": {
+        "direction": "input", "access": "exclusive", "signature": "(hold_s=0.0)",
+        "description": "Stop 采样后限速移动到 URDF 零位，保持指定秒数并停机。返回到位反馈，未到位报错。"
+      },
+      "goto": {
+        "direction": "input", "access": "exclusive", "signature": "(q, hold_s=0.0)",
+        "description": "Stop 采样后按速度和超前量限制移动到七轴目标 rad，保持后停机。返回到位反馈，越界拒绝。"
+      },
+      "trajectory": {
+        "direction": "input", "access": "exclusive", "signature": "(waypoints)",
+        "description": "先校验全部路点再 Stop 采样。七轴同步余弦插值，路点为角度数组或含 q、pause_s、speed 的对象。返回末点反馈并停机。"
+      },
+      "step": {
+        "direction": "input", "access": "exclusive", "signature": "(q, dq, tau, kp, kd, duration_s, mode=1)",
+        "description": "Stop 采样后发送有时限的混合控制，七轴 q/dq/tau 用 rad、rad/s、N·m，增益与模式可按轴指定。最长 1 秒，返回反馈并停机。"
+      },
+      "stream_open": {
+        "direction": "input", "access": "exclusive", "signature": "(watchdog_s=0.25)",
+        "description": "打开连续 MIT 控制流（不自动下发力矩，仅完成 Stop 采样、限位与健康检查并启动看门狗）。看门狗超时或任务取消时自动停机并释放总线。需 allow_motion=true。返回初始 URDF 反馈。"
+      },
+      "stream_write": {
+        "direction": "input", "access": "exclusive", "signature": "(q, dq, tau, kp, kd, mode=1)",
+        "description": "在已打开的控制流中发送单帧七轴 MIT 指令（rad、rad/s、N·m，增益与模式可按轴指定），不触发停机并喂看门狗。返回最新 URDF 反馈；任意异常或越界立即停机并关闭流。"
+      },
+      "stream_close": {
+        "direction": "input", "access": "exclusive", "signature": "()",
+        "description": "停止看门狗线程，发送并确认七轴 Stop，关闭串口并返回停机反馈。"
+      },
+      "capture_zero": {
+        "direction": "input", "access": "exclusive", "signature": "(samples=20)",
+        "description": "机械支撑于 URDF 零位时，发送 Stop 并平均七轴独立新反馈，返回候选 calibration。运动中拒绝，不改写当前标定。"
+      },
+      "clear_faults": {
+        "direction": "input", "access": "exclusive", "signature": "()",
+        "description": "确认 Stop 后向七轴发送清错包并检查停机反馈，保留故障时报错。"
+      },
+      "reset_motors": {
+        "direction": "input", "access": "exclusive", "signature": "()",
+        "description": "确认 Stop 后复位全部电机并重新采样，返回停机反馈。通信不明时禁止重放。"
+      }
+    }
+  }
+}
